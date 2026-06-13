@@ -1,0 +1,466 @@
+/* ============================================
+   COLOR PALETTE (CSS variables)
+   Change these to quickly restyle the whole app
+   ============================================ */
+:root {
+  --bg-start: #667eea;
+  --bg-end: #764ba2;
+  --glow-1: rgba(255, 182, 193, 0.45);
+  --glow-2: rgba(102, 238, 255, 0.35);
+
+  --card-bg: rgba(255, 255, 255, 0.92);
+  --card-border: rgba(255, 255, 255, 0.6);
+  --text-main: #1e1b4b;
+  --text-muted: #6b7280;
+
+  --primary: #6366f1;
+  --primary-dark: #4f46e5;
+  --primary-glow: rgba(99, 102, 241, 0.35);
+
+  --success: #22c55e;
+  --success-glow: rgba(34, 197, 94, 0.4);
+
+  --shadow-soft: 0 8px 32px rgba(30, 27, 75, 0.12);
+  --shadow-card: 0 4px 16px rgba(30, 27, 75, 0.08);
+  --shadow-hover: 0 8px 24px rgba(30, 27, 75, 0.14);
+
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+
+  --transition-fast: 0.2s ease;
+  --transition-smooth: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ============================================
+   RESET & BASE STYLES
+   ============================================ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  color: var(--text-main);
+  min-height: 100vh;
+  padding: 2rem 1rem;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+
+  /* Vibrant gradient background */
+  background: linear-gradient(135deg, var(--bg-start) 0%, var(--bg-end) 100%);
+  background-attachment: fixed;
+}
+
+/* Soft glowing orbs behind the app */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+body::before {
+  width: 320px;
+  height: 320px;
+  background: var(--glow-1);
+  top: -80px;
+  left: -60px;
+}
+
+body::after {
+  width: 280px;
+  height: 280px;
+  background: var(--glow-2);
+  bottom: -60px;
+  right: -40px;
+}
+
+/* ============================================
+   APP CARD — main container
+   ============================================ */
+.app {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 640px;
+  padding: 2rem 2rem 2.25rem;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+  backdrop-filter: blur(12px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: appFadeIn 0.6s ease;
+}
+
+@keyframes appFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ============================================
+   HEADER
+   ============================================ */
+header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+header h1 {
+  font-size: 2.25rem;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  margin-bottom: 0.5rem;
+  background: linear-gradient(135deg, var(--primary) 0%, #a855f7 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+header p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+/* ============================================
+   TASK FORM
+   ============================================ */
+#task-form {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+  margin-bottom: 1.5rem;
+}
+
+#task-input,
+#priority-select {
+  padding: 13px 16px;
+  border: 2px solid #e5e7eb;
+  border-radius: var(--radius-sm);
+  font-size: 15px;
+  background: white;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+#task-input {
+  flex: 1;
+}
+
+#task-input:focus,
+#priority-select:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-glow);
+}
+
+#task-input::placeholder {
+  color: #9ca3af;
+}
+
+#add-btn {
+  padding: 13px 22px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(135deg, var(--primary) 0%, #8b5cf6 100%);
+  color: white;
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+  box-shadow: 0 4px 14px var(--primary-glow);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+#add-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px var(--primary-glow);
+}
+
+#add-btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* ============================================
+   FILTER BAR
+   ============================================ */
+#filter-bar {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 1.75rem;
+  padding: 5px;
+  background: #f3f4f6;
+  border-radius: var(--radius-pill);
+}
+
+.filter-btn {
+  padding: 9px 20px;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--transition-fast), color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.filter-btn:hover {
+  color: var(--text-main);
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.filter-btn.active {
+  background: white;
+  color: var(--primary);
+  box-shadow: 0 2px 8px rgba(30, 27, 75, 0.1);
+}
+
+.filter-btn:active {
+  transform: scale(0.97);
+}
+
+/* ============================================
+   PROGRESS BAR
+   ============================================ */
+#progress-section {
+  width: 100%;
+  margin-bottom: 1.75rem;
+}
+
+#progress-bar-bg {
+  width: 100%;
+  height: 14px;
+  background: #e5e7eb;
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+#progress-bar-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, var(--success) 0%, #4ade80 100%);
+  box-shadow: 0 0 12px var(--success-glow);
+  transition: width var(--transition-smooth);
+}
+
+#progress-text {
+  text-align: right;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-top: 8px;
+}
+
+/* ============================================
+   TASK LIST
+   ============================================ */
+#task-list {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.task-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: white;
+  padding: 16px 18px;
+  border-radius: var(--radius-md);
+  border: 1px solid #f0f0f5;
+  box-shadow: var(--shadow-card);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast),
+    opacity var(--transition-smooth), background var(--transition-fast);
+}
+
+.task-item:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+}
+
+/* Colored left stripe by priority */
+.task-item--low {
+  border-left: 4px solid #22c55e;
+}
+
+.task-item--medium {
+  border-left: 4px solid #f59e0b;
+}
+
+.task-item--high {
+  border-left: 4px solid #ef4444;
+}
+
+/* Completed task look */
+.task-item--done {
+  background: #f9fafb;
+  opacity: 0.85;
+}
+
+.task-item--done .priority-badge {
+  opacity: 0.6;
+}
+
+.task-text {
+  flex: 1;
+  font-size: 15px;
+  font-weight: 500;
+  transition: color var(--transition-fast), text-decoration var(--transition-fast);
+}
+
+.completed-text {
+  text-decoration: line-through;
+  color: #9ca3af;
+}
+
+/* Custom checkbox accent */
+.complete-checkbox {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--success);
+  cursor: pointer;
+  transition: transform var(--transition-fast);
+}
+
+.complete-checkbox:hover {
+  transform: scale(1.15);
+}
+
+.complete-checkbox:checked {
+  animation: checkPop 0.3s ease;
+}
+
+@keyframes checkPop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.25); }
+  100% { transform: scale(1); }
+}
+
+/* Entrance animation for newly added tasks */
+.task-item--new {
+  animation: taskSlideIn 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes taskSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-12px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Exit animation when deleting */
+.task-item--removing {
+  animation: taskSlideOut 0.3s ease forwards;
+  pointer-events: none;
+}
+
+@keyframes taskSlideOut {
+  to {
+    opacity: 0;
+    transform: translateX(24px) scale(0.95);
+  }
+}
+
+/* ============================================
+   PRIORITY BADGES
+   ============================================ */
+.priority-badge {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  text-transform: uppercase;
+  transition: transform var(--transition-fast);
+}
+
+.task-item:hover .priority-badge {
+  transform: scale(1.05);
+}
+
+.priority-low {
+  background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%);
+  color: #15803d;
+  border: 1px solid #86efac;
+}
+
+.priority-medium {
+  background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+  color: #b45309;
+  border: 1px solid #fcd34d;
+}
+
+.priority-high {
+  background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+  color: #b91c1c;
+  border: 1px solid #fca5a5;
+}
+
+/* ============================================
+   DELETE BUTTON
+   ============================================ */
+.delete-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background: #f3f4f6;
+  border: none;
+  border-radius: 8px;
+  color: #9ca3af;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background var(--transition-fast), color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.delete-btn:hover {
+  background: #fee2e2;
+  color: #ef4444;
+  transform: rotate(90deg);
+}
+
+.delete-btn:active {
+  transform: rotate(90deg) scale(0.9);
+}
+
+/* ============================================
+   MOBILE — stack form on small screens
+   ============================================ */
+@media (max-width: 540px) {
+  .app {
+    padding: 1.5rem 1.25rem;
+  }
+
+  #task-form {
+    flex-direction: column;
+  }
+
+  header h1 {
+    font-size: 1.85rem;
+  }
+}

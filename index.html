@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Study Task Tracker</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <!-- Header -->
+      <header>
+        <h1>Study Tracker</h1>
+        <p>Stay on top of your tasks, one checkbox at a time.</p>
+      </header>
+
+      <!-- Task Form -->
+      <section id="task-form">
+        <input
+          type="text"
+          id="task-input"
+          placeholder="What do you need to do?"
+        />
+        <select id="priority-select">
+          <option value="low">Low</option>
+          <option value="medium">Medium</option>
+          <option value="high">High</option>
+        </select>
+        <button id="add-btn">Add Task</button>
+      </section>
+
+      <!-- Filter Bar -->
+      <section id="filter-bar">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="active">Active</button>
+        <button class="filter-btn" data-filter="completed">Completed</button>
+      </section>
+
+      <!-- Progress Bar -->
+      <section id="progress-section">
+        <div id="progress-bar-bg">
+          <div id="progress-bar-fill"></div>
+        </div>
+        <p id="progress-text">0% complete</p>
+      </section>
+
+      <!-- Task List — JavaScript fills this in -->
+      <section id="task-list"></section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
